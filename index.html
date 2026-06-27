@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Lumière｜自由が丘の路地裏、静かに灯る一杯。</title>
+<meta name="description" content="東京・自由が丘の自家焙煎カフェ「Cafe Lumière」。世界の産地から選ばれた豆を、毎朝小さな焙煎機で丁寧に。あなたの一日に、ひとくちの灯りを。">
+<meta property="og:title" content="Cafe Lumière｜自由が丘の路地裏カフェ">
+<meta property="og:description" content="A quiet light, in your cup. ひとくちの灯りを、自由が丘の路地裏で。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #faf7f2;
+  --bg-2: #f3ede2;
+  --bg-3: #e9e0d0;
+  --ink: #2b2520;
+  --ink-2: #4a4039;
+  --sub: #6b5d52;
+  --line: #e3dccf;
+  --accent: #8b6f47;
+  --accent-dark: #6b5435;
+  --accent-light: #b8956a;
+  --card: #fffdf9;
+  --shadow-sm: 0 4px 12px rgba(43,37,32,0.06);
+  --shadow-md: 0 12px 32px rgba(43,37,32,0.10);
+  --shadow-lg: 0 24px 60px rgba(43,37,32,0.14);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Serif JP','Shippori Mincho','Yu Mincho', serif;
+  background: var(--bg); color: var(--ink); line-height: 1.85;
+  font-size: 16px; -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.serif-en { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.05em; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* Fade-in on scroll */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ─── HEADER ───────────────────────────── */
+header {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(250, 247, 242, 0); backdrop-filter: blur(0);
+  border-bottom: 1px solid transparent;
+  z-index: 100; padding: 20px 0;
+  transition: all .35s ease;
+}
+header.scrolled {
+  background: rgba(250, 247, 242, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+header:not(.scrolled) .logo, header:not(.scrolled) .nav ul a { color: #fff; }
+header:not(.scrolled) .logo small { color: rgba(255,255,255,0.7); }
+header:not(.scrolled) .nav-toggle { color: #fff; }
+.nav {
+  max-width: 1180px; margin: 0 auto; padding: 0 28px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; letter-spacing: 0.1em; transition: color .35s; }
+.logo small { display: block; font-family: 'Cormorant Garamond', serif; font-size: 10px; color: var(--sub); letter-spacing: 0.3em; margin-top: 2px; transition: color .35s; }
+.nav ul { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav ul a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; letter-spacing: 0.2em;
+  color: var(--ink-2); transition: color .2s, opacity .2s;
+  position: relative;
+}
+.nav ul a::after {
+  content: ''; position: absolute; left: 50%; bottom: -6px;
+  width: 0; height: 1px; background: currentColor;
+  transition: width .3s ease, left .3s ease;
+}
+.nav ul a:hover::after { width: 100%; left: 0; }
+.nav ul .reserve {
+  border: 1px solid currentColor; padding: 10px 22px;
+  font-size: 12px; letter-spacing: 0.25em;
+}
+.nav ul .reserve::after { display: none; }
+.nav ul .reserve:hover { background: currentColor; }
+.nav ul .reserve:hover { color: var(--bg) !important; }
+.nav-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--ink); transition: color .35s; }
+
+/* ─── HERO ──────────────────────────────── */
+.hero {
+  position: relative; min-height: 100vh;
+  background:
+    linear-gradient(rgba(20, 15, 10, 0.45), rgba(20, 15, 10, 0.55)),
+    url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=85') center/cover;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; text-align: center; padding: 0 24px;
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 900px; }
+.hero-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; letter-spacing: 0.5em; opacity: 0.85;
+  margin-bottom: 32px;
+}
+.hero-mark::before, .hero-mark::after {
+  content: '—'; margin: 0 16px; opacity: 0.6;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 7.5vw, 86px);
+  font-weight: 400; letter-spacing: 0.04em; line-height: 1.15;
+  margin-bottom: 24px;
+}
+.hero h1 em { font-style: italic; font-weight: 300; color: #f0d9b5; }
+.hero .jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(15px, 2vw, 19px); letter-spacing: 0.4em;
+  opacity: 0.95; margin-bottom: 12px;
+}
+.hero .desc {
+  font-size: 14px; opacity: 0.75; letter-spacing: 0.1em;
+  margin-bottom: 56px;
+}
+.hero-actions { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 16px 38px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; letter-spacing: 0.3em;
+  border: 1px solid currentColor;
+  transition: all .25s;
+}
+.btn.primary { background: rgba(255,255,255,0.95); color: var(--ink); border-color: rgba(255,255,255,0.95); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ghost:hover { background: #fff; color: var(--ink); }
+.scroll-cue {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  color: #fff; font-family: 'Cormorant Garamond', serif;
+  font-size: 11px; letter-spacing: 0.4em; opacity: 0.8;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  z-index: 2;
+}
+.scroll-cue .line {
+  width: 1px; height: 50px; background: #fff;
+  animation: scrollLine 2.4s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); opacity: 0; }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0); opacity: 0; transform-origin: bottom; }
+}
+
+/* ─── COMMON ────────────────────────────── */
+section { padding: 130px 24px; position: relative; }
+.container { max-width: 1180px; margin: 0 auto; }
+.container-narrow { max-width: 880px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 80px; }
+.section-head .en {
+  font-family: 'Cormorant Garamond', serif; font-size: 14px;
+  letter-spacing: 0.5em; color: var(--accent); margin-bottom: 18px;
+  font-weight: 500;
+}
+.section-head h2 {
+  font-size: clamp(26px, 3.5vw, 36px); font-weight: 400;
+  letter-spacing: 0.15em; line-height: 1.5;
+  font-family: 'Shippori Mincho', serif;
+}
+.section-head .lead {
+  max-width: 560px; margin: 28px auto 0; font-size: 15px;
+  color: var(--sub); line-height: 2;
+}
+.divider {
+  width: 1px; height: 56px; background: var(--accent);
+  margin: 30px auto;
+}
+
+/* ─── CONCEPT ───────────────────────────── */
+.concept {
+  background: var(--bg);
+  padding-top: 130px; padding-bottom: 130px;
+}
+.concept-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.concept-item {
+  padding: 70px 40px; text-align: center; position: relative;
+  border-right: 1px solid var(--line);
+  transition: background .3s;
+}
+.concept-item:last-child { border-right: none; }
+.concept-item:hover { background: var(--bg-2); }
+.concept-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 13px;
+  letter-spacing: 0.4em; color: var(--accent-light);
+  margin-bottom: 24px;
+}
+.concept-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 400;
+  letter-spacing: 0.15em; color: var(--accent);
+  margin-bottom: 8px;
+}
+.concept-jp {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px; letter-spacing: 0.25em;
+  margin-bottom: 28px;
+}
+.concept-line {
+  width: 24px; height: 1px; background: var(--accent);
+  margin: 0 auto 28px;
+}
+.concept-desc {
+  font-size: 14px; color: var(--sub); line-height: 2;
+  max-width: 280px; margin: 0 auto;
+}
+
+/* ─── ABOUT ─────────────────────────────── */
+.about {
+  background: var(--bg-2);
+}
+.about-grid {
+  display: grid; grid-template-columns: 5fr 6fr; gap: 80px;
+  align-items: center;
+}
+.about-img-wrap { position: relative; }
+.about-img-wrap::before {
+  content: ''; position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px;
+  border: 1px solid var(--accent); z-index: 0;
+}
+.about-img { position: relative; z-index: 1; }
+.about-img img { aspect-ratio: 4/5; object-fit: cover; }
+.about-text .en-tag {
+  font-family: 'Cormorant Garamond', serif; font-size: 12px;
+  letter-spacing: 0.4em; color: var(--accent); margin-bottom: 18px;
+}
+.about-text h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(22px, 2.5vw, 30px); font-weight: 400;
+  margin-bottom: 36px; line-height: 1.7; letter-spacing: 0.05em;
+}
+.about-text p { color: var(--ink-2); margin-bottom: 20px; font-size: 15px; }
+.about-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--line);
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 400; color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 12px; letter-spacing: 0.2em; color: var(--sub);
+  margin-top: 8px;
+}
+
+/* ─── QUOTE ─────────────────────────────── */
+.quote-section {
+  background:
+    linear-gradient(rgba(20, 15, 10, 0.55), rgba(20, 15, 10, 0.55)),
+    url('https://images.unsplash.com/photo-1442975631115-c4f7b05b8a2c?w=1800&q=80') center/cover fixed;
+  color: #fff; text-align: center;
+  padding: 140px 24px;
+}
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 90px; color: var(--accent-light);
+  line-height: 0.5; margin-bottom: 24px; opacity: 0.7;
+}
+.quote-text {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  line-height: 2.2; letter-spacing: 0.12em;
+  max-width: 760px; margin: 0 auto;
+  font-weight: 300;
+}
+.quote-author {
+  margin-top: 40px; font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; letter-spacing: 0.3em; opacity: 0.85;
+}
+.quote-author span {
+  display: block; margin-top: 6px;
+  font-family: 'Shippori Mincho', serif; font-size: 12px;
+  letter-spacing: 0.15em; opacity: 0.7;
+}
+
+/* ─── STORY (Timeline) ─────────────────── */
+.story { background: var(--bg); }
+.timeline {
+  max-width: 720px; margin: 0 auto; position: relative;
+  padding-left: 50px;
+}
+.timeline::before {
+  content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px;
+  width: 1px; background: var(--line);
+}
+.timeline-item {
+  position: relative; padding-bottom: 56px;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -49px; top: 12px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.timeline-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; color: var(--accent);
+  letter-spacing: 0.1em; margin-bottom: 8px;
+}
+.timeline-text {
+  font-size: 15px; color: var(--ink-2); line-height: 1.9;
+}
+
+/* ─── COFFEE BEANS ──────────────────────── */
+.beans { background: var(--bg-2); }
+.beans-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+}
+.bean-card {
+  background: var(--card); padding: 0;
+  border: 1px solid var(--line);
+  transition: transform .35s, box-shadow .35s;
+  display: flex; flex-direction: column;
+}
+.bean-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.bean-img {
+  aspect-ratio: 3/2; overflow: hidden;
+}
+.bean-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s;
+}
+.bean-card:hover .bean-img img { transform: scale(1.05); }
+.bean-body { padding: 36px 32px; flex: 1; display: flex; flex-direction: column; }
+.bean-origin {
+  font-family: 'Cormorant Garamond', serif; font-size: 13px;
+  letter-spacing: 0.3em; color: var(--accent); margin-bottom: 8px;
+}
+.bean-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px; font-weight: 500; margin-bottom: 20px;
+  letter-spacing: 0.08em;
+}
+.bean-desc {
+  font-size: 14px; color: var(--sub); line-height: 2; flex: 1;
+}
+.bean-meta {
+  display: flex; gap: 16px; margin-top: 24px;
+  padding-top: 20px; border-top: 1px solid var(--line);
+  font-family: 'Cormorant Garamond', serif; font-size: 11px;
+  letter-spacing: 0.2em; color: var(--accent);
+}
+.bean-meta span::before { content: '◦'; margin-right: 6px; opacity: 0.6; }
+
+/* ─── MENU ──────────────────────────────── */
+.menu { background: var(--bg); }
+.menu-category { margin-bottom: 80px; }
+.menu-category:last-child { margin-bottom: 0; }
+.menu-category-head { text-align: center; margin-bottom: 50px; }
+.menu-category-head .en {
+  font-family: 'Cormorant Garamond', serif; font-size: 30px;
+  letter-spacing: 0.3em; color: var(--accent); font-weight: 400;
+}
+.menu-category-head .jp {
+  font-size: 13px; letter-spacing: 0.4em; color: var(--sub);
+  margin-top: 8px;
+}
+.menu-category-head .line {
+  width: 30px; height: 1px; background: var(--accent); margin: 18px auto 0;
+}
+.menu-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+}
+.menu-card {
+  background: var(--card); border: 1px solid var(--line);
+  overflow: hidden; transition: transform .35s, box-shadow .35s;
+}
+.menu-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.menu-card-img { aspect-ratio: 4/3; overflow: hidden; }
+.menu-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s;
+}
+.menu-card:hover .menu-card-img img { transform: scale(1.06); }
+.menu-card-body { padding: 28px; }
+.menu-card h4 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px; font-weight: 500; margin-bottom: 6px;
+  letter-spacing: 0.06em;
+}
+.menu-card .en-name {
+  font-family: 'Cormorant Garamond', serif; font-size: 13px;
+  letter-spacing: 0.18em; color: var(--accent); margin-bottom: 16px;
+}
+.menu-card p { color: var(--sub); font-size: 13.5px; margin-bottom: 20px; line-height: 1.8; }
+.menu-card .price {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px;
+  color: var(--ink); padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.menu-card .price small { font-size: 10px; color: var(--sub); letter-spacing: 0.2em; }
+
+/* ─── STAFF ─────────────────────────────── */
+.staff { background: var(--bg-2); }
+.staff-lead {
+  display: grid; grid-template-columns: 300px 1fr; gap: 60px;
+  align-items: center; max-width: 940px; margin: 0 auto 90px;
+  background: var(--card); padding: 56px;
+  border: 1px solid var(--line);
+  position: relative;
+}
+.staff-lead::before {
+  content: ''; position: absolute; top: 14px; left: 14px; right: -14px; bottom: -14px;
+  border: 1px solid var(--accent); z-index: -1;
+}
+.staff-lead .photo {
+  aspect-ratio: 1/1; overflow: hidden; border-radius: 50%;
+}
+.staff-lead .photo img { width: 100%; height: 100%; object-fit: cover; }
+.staff-lead .role {
+  font-family: 'Cormorant Garamond', serif; font-size: 13px;
+  letter-spacing: 0.35em; color: var(--accent); margin-bottom: 12px;
+}
+.staff-lead h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px; font-weight: 500; letter-spacing: 0.08em; margin-bottom: 4px;
+}
+.staff-lead .name-en {
+  font-family: 'Cormorant Garamond', serif; font-size: 14px;
+  letter-spacing: 0.25em; color: var(--sub); margin-bottom: 24px;
+}
+.staff-lead p { color: var(--ink-2); font-size: 14.5px; margin-bottom: 14px; }
+.staff-list {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  max-width: 1050px; margin: 0 auto;
+}
+.staff-card { text-align: center; }
+.staff-card .photo {
+  width: 150px; height: 150px; margin: 0 auto 24px;
+  border-radius: 50%; overflow: hidden;
+  border: 1px solid var(--line);
+}
+.staff-card .photo img { width: 100%; height: 100%; object-fit: cover; }
+.staff-card .role {
+  font-family: 'Cormorant Garamond', serif; font-size: 11px;
+  letter-spacing: 0.3em; color: var(--accent); margin-bottom: 8px;
+}
+.staff-card h4 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px; font-weight: 500; margin-bottom: 4px;
+}
+.staff-card .name-en {
+  font-family: 'Cormorant Garamond', serif; font-size: 12px;
+  letter-spacing: 0.18em; color: var(--sub); margin-bottom: 14px;
+}
+.staff-card p { color: var(--sub); font-size: 13px; line-height: 1.85; }
+
+/* ─── GALLERY ───────────────────────────── */
+.gallery { background: var(--bg); padding-bottom: 80px; }
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 160px; gap: 14px;
+  max-width: 1280px; margin: 0 auto;
+}
+.gallery-grid .g {
+  overflow: hidden; position: relative;
+}
+.gallery-grid .g img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .7s;
+}
+.gallery-grid .g:hover img { transform: scale(1.06); }
+.g1 { grid-column: span 2; grid-row: span 2; }
+.g2 { grid-column: span 2; grid-row: span 1; }
+.g3 { grid-column: span 2; grid-row: span 1; }
+.g4 { grid-column: span 2; grid-row: span 1; }
+.g5 { grid-column: span 2; grid-row: span 1; }
+.g6 { grid-column: span 3; grid-row: span 2; }
+.g7 { grid-column: span 3; grid-row: span 2; }
+
+/* ─── PRESS ─────────────────────────────── */
+.press {
+  background: var(--bg-2); padding: 70px 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.press-head {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 12px;
+  letter-spacing: 0.4em; color: var(--sub); margin-bottom: 36px;
+}
+.press-logos {
+  display: flex; justify-content: center; align-items: center;
+  gap: 60px; flex-wrap: wrap;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; letter-spacing: 0.15em;
+  color: var(--ink-2);
+}
+.press-logos span {
+  opacity: 0.55; transition: opacity .25s; padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+.press-logos span:hover { opacity: 1; }
+.press-logos .italic { font-style: italic; }
+
+/* ─── NEWS ──────────────────────────────── */
+.news { background: var(--bg); }
+.news-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+}
+.news-card {
+  background: transparent; cursor: pointer;
+  transition: transform .3s;
+}
+.news-card:hover { transform: translateY(-4px); }
+.news-card-img {
+  aspect-ratio: 4/3; overflow: hidden; margin-bottom: 22px;
+}
+.news-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s;
+}
+.news-card:hover .news-card-img img { transform: scale(1.05); }
+.news-meta {
+  display: flex; gap: 16px; align-items: center; margin-bottom: 12px;
+  font-family: 'Cormorant Garamond', serif; font-size: 12px;
+  letter-spacing: 0.2em; color: var(--accent);
+}
+.news-meta .cat {
+  padding: 4px 12px; border: 1px solid var(--accent); font-size: 10px;
+}
+.news-card h4 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px; font-weight: 500; margin-bottom: 14px;
+  letter-spacing: 0.04em; line-height: 1.7;
+}
+.news-card p {
+  font-size: 13.5px; color: var(--sub); line-height: 1.9;
+}
+.news-card .more {
+  font-family: 'Cormorant Garamond', serif; font-size: 12px;
+  letter-spacing: 0.25em; color: var(--accent); margin-top: 16px;
+  display: inline-block;
+}
+
+/* ─── ACCESS ────────────────────────────── */
+.access { background: var(--bg-2); }
+.access-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: stretch;
+}
+.access-info {
+  background: var(--card); padding: 50px; border: 1px solid var(--line);
+}
+.access-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500; letter-spacing: 0.15em;
+  margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid var(--line);
+  color: var(--accent);
+}
+.access-info dl { display: grid; grid-template-columns: 110px 1fr; gap: 18px 28px; }
+.access-info dt {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; letter-spacing: 0.2em; color: var(--accent);
+  padding-top: 4px;
+}
+.access-info dd { font-size: 14.5px; color: var(--ink-2); line-height: 1.9; }
+.access-map {
+  background-image:
+    linear-gradient(rgba(255,253,249,0.55), rgba(255,253,249,0.55)),
+    url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1000&q=80');
+  background-size: cover; background-position: center;
+  min-height: 460px; display: flex; align-items: flex-end; justify-content: center;
+  padding: 30px;
+  position: relative;
+}
+.access-pin {
+  background: var(--card); padding: 18px 28px; border: 1px solid var(--line);
+  text-align: center; box-shadow: var(--shadow-md);
+}
+.access-pin .en {
+  font-family: 'Cormorant Garamond', serif; font-size: 12px;
+  letter-spacing: 0.3em; color: var(--accent); margin-bottom: 4px;
+}
+.access-pin .name {
+  font-family: 'Shippori Mincho', serif; font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+/* ─── FAQ ───────────────────────────────── */
+.faq { background: var(--bg); }
+.faq-list { max-width: 760px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.faq-q {
+  width: 100%; background: none; border: none;
+  text-align: left; padding: 26px 56px 26px 8px;
+  font-family: 'Shippori Mincho', serif; font-size: 16px;
+  color: var(--ink); cursor: pointer; position: relative;
+  letter-spacing: 0.05em;
+  display: flex; align-items: center; gap: 20px;
+}
+.faq-q .q-mark {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--accent); font-size: 18px; flex-shrink: 0;
+}
+.faq-q::after {
+  content: '+'; position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; color: var(--accent); font-weight: 300;
+  transition: transform .3s;
+}
+.faq-item.open .faq-q::after { content: '−'; transform: translateY(-50%) rotate(0); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .35s ease;
+  color: var(--sub); font-size: 14.5px; line-height: 2;
+  padding: 0 56px 0 44px;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 0 56px 26px 44px; }
+
+/* ─── CONTACT ───────────────────────────── */
+.contact { background: var(--bg-2); }
+.contact-form { max-width: 680px; margin: 0 auto; }
+.form-row { margin-bottom: 26px; }
+.form-row label {
+  display: block; font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; letter-spacing: 0.25em;
+  margin-bottom: 10px; color: var(--accent);
+}
+.form-row label .req {
+  display: inline-block; margin-left: 8px; padding: 2px 8px;
+  background: var(--accent); color: #fff; font-size: 9px;
+  letter-spacing: 0.15em;
+}
+.form-row input, .form-row textarea, .form-row select {
+  width: 100%; padding: 16px 18px;
+  font-size: 15px; font-family: 'Noto Serif JP', serif;
+  border: 1px solid var(--line); background: var(--card);
+  color: var(--ink); transition: border-color .2s, background .2s;
+}
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+  outline: none; border-color: var(--accent); background: #fff;
+}
+.form-row textarea { resize: vertical; min-height: 160px; }
+.submit-wrap { text-align: center; margin-top: 48px; }
+.submit-btn {
+  background: var(--ink); color: #fff; border: none;
+  padding: 18px 80px; font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; letter-spacing: 0.4em;
+  cursor: pointer; transition: background .25s;
+}
+.submit-btn:hover { background: var(--accent); }
+.form-note {
+  text-align: center; font-size: 12px; color: var(--sub);
+  margin-top: 18px; letter-spacing: 0.1em;
+}
+
+/* ─── CLOSING + FOOTER ─────────────────── */
+.closing {
+  background:
+    linear-gradient(rgba(20, 15, 10, 0.6), rgba(20, 15, 10, 0.6)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1800&q=85') center/cover;
+  color: #fff; text-align: center; padding: 100px 24px;
+}
+.closing-text {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(18px, 2.3vw, 26px); letter-spacing: 0.18em;
+  line-height: 2; max-width: 680px; margin: 0 auto;
+  font-weight: 300;
+}
+
+footer {
+  background: var(--ink); color: #c9c0b5; padding: 80px 24px 36px;
+}
+.footer-grid {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 50px; border-bottom: 1px solid #3a342e;
+}
+footer .logo { color: #fff; font-size: 26px; margin-bottom: 20px; }
+footer .logo small { color: #8a8278; }
+footer .footer-about {
+  font-size: 13px; line-height: 2; color: #aaa097; margin-top: 16px;
+}
+footer h5 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px; letter-spacing: 0.3em;
+  color: #fff; margin-bottom: 24px;
+}
+footer ul { list-style: none; }
+footer ul li { margin-bottom: 12px; font-size: 13px; }
+footer ul a { color: #aaa097; transition: color .2s; }
+footer ul a:hover { color: #fff; }
+.footer-sns { display: flex; gap: 14px; margin-top: 8px; }
+.footer-sns a {
+  width: 38px; height: 38px; border: 1px solid #555049;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 13px;
+  letter-spacing: 0.1em; transition: all .2s;
+}
+.footer-sns a:hover { border-color: var(--accent-light); color: #fff; background: var(--accent-dark); }
+.footer-bottom {
+  max-width: 1180px; margin: 0 auto; padding-top: 26px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 11px;
+  letter-spacing: 0.2em; color: #8a8278;
+}
+.footer-bottom a { color: #8a8278; margin-left: 24px; }
+.footer-bottom a:hover { color: #fff; }
+
+/* ─── RESPONSIVE ───────────────────────── */
+@media (max-width: 900px) {
+  .nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--bg); flex-direction: column; padding: 26px;
+    border-bottom: 1px solid var(--line); gap: 18px; }
+  .nav ul.open { display: flex; }
+  header:not(.scrolled) .nav ul a { color: var(--ink-2); }
+  .nav ul .reserve { width: 100%; text-align: center; color: var(--ink) !important; }
+  .nav-toggle { display: block; }
+  section { padding: 80px 20px; }
+  .concept-grid { grid-template-columns: 1fr; }
+  .concept-item { border-right: none; border-bottom: 1px solid var(--line); padding: 50px 24px; }
+  .concept-item:last-child { border-bottom: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
+  .about-img-wrap::before { display: none; }
+  .about-stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat-num { font-size: 28px; }
+  .beans-grid { grid-template-columns: 1fr; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .staff-lead { grid-template-columns: 1fr; padding: 32px; gap: 28px; text-align: center; }
+  .staff-lead::before { display: none; }
+  .staff-lead .photo { max-width: 220px; margin: 0 auto; }
+  .staff-list { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 120px; }
+  .g1, .g6, .g7 { grid-column: span 2; grid-row: span 2; }
+  .g2, .g3, .g4, .g5 { grid-column: span 2; grid-row: span 1; }
+  .news-grid { grid-template-columns: 1fr; }
+  .access-grid { grid-template-columns: 1fr; }
+  .access-info { padding: 32px; }
+  .access-info dl { grid-template-columns: 90px 1fr; gap: 14px 18px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+  .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+  .footer-bottom a { margin-left: 0; margin: 0 12px; }
+  .quote-section { background-attachment: scroll; padding: 90px 24px; }
+}
+@media (max-width: 520px) {
+  .staff-list { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .press-logos { gap: 28px; font-size: 16px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+  .g1, .g6, .g7 { grid-column: span 2; grid-row: span 2; }
+  .g2, .g3, .g4, .g5 { grid-column: span 1; grid-row: span 1; }
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="nav">
+    <div class="logo">
+      Cafe Lumière
+      <small>SINCE 2014 · JIYUGAOKA</small>
+    </div>
+    <ul id="navMenu">
+      <li><a href="#concept">CONCEPT</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#beans">COFFEE</a></li>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#staff">STAFF</a></li>
+      <li><a href="#access">ACCESS</a></li>
+      <li><a href="#contact" class="reserve">CONTACT</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.getElementById('navMenu').classList.toggle('open')">≡</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-mark">CAFE LUMIÈRE</div>
+    <h1>A quiet light,<br><em>in your cup.</em></h1>
+    <p class="jp">ひとくちの灯りを、自由が丘の路地裏で。</p>
+    <p class="desc">午後三時、静かに灯る一杯。あなたの時間が、ゆっくり戻ってくる場所。</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn primary">MENU</a>
+      <a href="#access" class="btn ghost">ACCESS</a>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>SCROLL</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept" class="concept">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">CONCEPT</div>
+      <h2>三つの、小さなこだわり。</h2>
+    </div>
+    <div class="concept-grid reveal">
+      <div class="concept-item">
+        <div class="concept-num">01</div>
+        <div class="concept-en">BEAN</div>
+        <div class="concept-jp">豆を選ぶ</div>
+        <div class="concept-line"></div>
+        <p class="concept-desc">世界の産地から、香りの澄んだ豆だけを。焙煎は店内で、毎朝少しずつ。</p>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">02</div>
+        <div class="concept-en">CRAFT</div>
+        <div class="concept-jp">手で淹れる</div>
+        <div class="concept-line"></div>
+        <p class="concept-desc">一杯ごとに湯を注ぎ、温度と時間に耳をすませる。手仕事の、まっすぐな味。</p>
+      </div>
+      <div class="concept-item">
+        <div class="concept-num">03</div>
+        <div class="concept-en">TIME</div>
+        <div class="concept-jp">時間を整える</div>
+        <div class="concept-line"></div>
+        <p class="concept-desc">急がない時間が、ここにはあります。読書、対話、ひとり。余白を持ち帰る場所。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1525629140332-bf382792f567?w=900&q=85" alt="Cafe Lumière 店内">
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="en-tag">— ABOUT US</div>
+        <h3>路地裏に、ひっそりと灯る<br>小さな珈琲店です。</h3>
+        <p>Cafe Lumière は、2014年に自由が丘の小さな路地で生まれました。日々の慌ただしさから少し離れて、ゆっくりと一杯の珈琲を味わう。そんな時間をお届けしたいという想いから、お店をはじめました。</p>
+        <p>豆は中米・アフリカ・アジアから厳選し、店内の小さな焙煎機で少量ずつ焙煎しています。お客さまの好みに合わせて抽出を変え、その日いちばんの一杯をお届けします。</p>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">10<small style="font-size:18px;">+</small></div>
+            <div class="stat-label">YEARS</div>
+          </div>
+          <div>
+            <div class="stat-num">15<small style="font-size:18px;"></small></div>
+            <div class="stat-label">ORIGINS</div>
+          </div>
+          <div>
+            <div class="stat-num">180k<small style="font-size:18px;"></small></div>
+            <div class="stat-label">CUPS SERVED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="container-narrow reveal">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">
+      コーヒーは、急がないほど、深くなる。<br>
+      一杯のための数分が、お客さまの一日を、<br>少しだけ整えられたら。
+    </p>
+    <div class="quote-author">
+      KENJI TAKAHASHI
+      <span>店主 ／ SCAJ認定コーヒーマイスター</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">OUR STORY</div>
+      <h2>歩んできた時間。</h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-year">2014</div>
+        <div class="timeline-text">自由が丘の路地裏に、小さな店を構える。最初の一杯は、エチオピア・イルガチェフェ。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2018</div>
+        <div class="timeline-text">内装を改め、焙煎室を併設したリニューアル。豆の香りが店内に満ちる空間に。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-text">自家焙煎豆の店頭・オンライン販売を開始。全国のお客さまへ。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-text">雑誌『散歩の達人』『Brutus』、テレビにて、街の名店として紹介される。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COFFEE BEANS -->
+<section id="beans" class="beans">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">COFFEE</div>
+      <h2>三つの産地、三つの表情。</h2>
+      <p class="lead">中米・アフリカ・アジアから厳選した豆を、店内の焙煎機で少量ずつ。<br>その日の気分に合わせてお選びください。</p>
+    </div>
+    <div class="beans-grid">
+      <div class="bean-card reveal">
+        <div class="bean-img">
+          <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=800&q=85" alt="Ethiopia">
+        </div>
+        <div class="bean-body">
+          <div class="bean-origin">— ETHIOPIA</div>
+          <div class="bean-name">エチオピア</div>
+          <p class="bean-desc">花のような香りと、紅茶を思わせる軽やかな酸。朝のひとときに寄り添う一杯。</p>
+          <div class="bean-meta">
+            <span>LIGHT ROAST</span>
+            <span>FLORAL</span>
+          </div>
+        </div>
+      </div>
+      <div class="bean-card reveal">
+        <div class="bean-img">
+          <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=800&q=85" alt="Guatemala">
+        </div>
+        <div class="bean-body">
+          <div class="bean-origin">— GUATEMALA</div>
+          <div class="bean-name">グアテマラ</div>
+          <p class="bean-desc">チョコレートの甘みと、しっとりとした厚み。読書の時間によく似合います。</p>
+          <div class="bean-meta">
+            <span>MEDIUM ROAST</span>
+            <span>CHOCOLATE</span>
+          </div>
+        </div>
+      </div>
+      <div class="bean-card reveal">
+        <div class="bean-img">
+          <img src="https://images.unsplash.com/photo-1559525839-d9acfd02363a?w=800&q=85" alt="Indonesia">
+        </div>
+        <div class="bean-body">
+          <div class="bean-origin">— INDONESIA</div>
+          <div class="bean-name">インドネシア</div>
+          <p class="bean-desc">土と森を感じる深いコク。夕暮れに、ゆっくり味わいたい一杯です。</p>
+          <div class="bean-meta">
+            <span>DARK ROAST</span>
+            <span>EARTHY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">MENU</div>
+      <h2>本日のおすすめ。</h2>
+      <p class="lead">毎朝、丁寧に焼き上げる自家製ケーキと、地元のベーカリーから届くパンを使ったサンドイッチ。<br>珈琲に寄り添う、もう一つの主役です。</p>
+    </div>
+
+    <div class="menu-category reveal">
+      <div class="menu-category-head">
+        <div class="en">CAKE</div>
+        <div class="jp">自家製ケーキ</div>
+        <div class="line"></div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=700&q=85" alt="ベイクドチーズケーキ"></div>
+          <div class="menu-card-body">
+            <h4>ベイクドチーズケーキ</h4>
+            <div class="en-name">Baked Cheesecake</div>
+            <p>北海道産クリームチーズを使った、なめらかな口どけ。看板スイーツです。</p>
+            <div class="price"><span>¥ 520</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&q=85" alt="ガトーショコラ"></div>
+          <div class="menu-card-body">
+            <h4>ガトーショコラ</h4>
+            <div class="en-name">Gâteau au Chocolat</div>
+            <p>ベルギー産クーベルチュールを贅沢に。しっとり濃厚な、大人の一切れ。</p>
+            <div class="price"><span>¥ 580</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&q=85" alt="アップルタルト"></div>
+          <div class="menu-card-body">
+            <h4>季節のアップルタルト</h4>
+            <div class="en-name">Apple Tart</div>
+            <p>信州産紅玉りんごをじっくり煮詰めて。サクサクのパイ生地と相性抜群。</p>
+            <div class="price"><span>¥ 620</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=700&q=85" alt="モンブラン"></div>
+          <div class="menu-card-body">
+            <h4>和栗のモンブラン</h4>
+            <div class="en-name">Mont Blanc</div>
+            <p>熊本産和栗を100%使用。優しい甘さと、しっとりとした口あたり。</p>
+            <div class="price"><span>¥ 680</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1464195244916-405fa0a82545?w=700&q=85" alt="ティラミス"></div>
+          <div class="menu-card-body">
+            <h4>ティラミス</h4>
+            <div class="en-name">Tiramisu</div>
+            <p>エスプレッソをたっぷり染み込ませた、定番のイタリアンドルチェ。</p>
+            <div class="price"><span>¥ 580</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&q=85&sat=-100" alt="レアチーズ"></div>
+          <div class="menu-card-body">
+            <h4>レモンレアチーズ</h4>
+            <div class="en-name">Lemon Rare Cheese</div>
+            <p>瀬戸内レモンの爽やかな酸味と、ふわっと軽いレアチーズ。夏の人気者。</p>
+            <div class="price"><span>¥ 540</span><small>TAX IN</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-category reveal">
+      <div class="menu-category-head">
+        <div class="en">SANDWICH</div>
+        <div class="jp">サンドイッチ</div>
+        <div class="line"></div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700&q=85" alt="厚焼きタマゴサンド"></div>
+          <div class="menu-card-body">
+            <h4>厚焼きタマゴサンド</h4>
+            <div class="en-name">Egg Sandwich</div>
+            <p>ふわふわの厚焼き玉子を、香ばしいトーストでサンド。当店一番人気。</p>
+            <div class="price"><span>¥ 780</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1539252554453-80ab65ce3586?w=700&q=85" alt="BLTサンド"></div>
+          <div class="menu-card-body">
+            <h4>BLTサンド</h4>
+            <div class="en-name">BLT Sandwich</div>
+            <p>カリッと焼いたベーコン、瑞々しいレタス、完熟トマトの王道。</p>
+            <div class="price"><span>¥ 880</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1567234669003-dce7a7a88821?w=700&q=85" alt="ハムチーズサンド"></div>
+          <div class="menu-card-body">
+            <h4>ハム & チーズ</h4>
+            <div class="en-name">Ham & Cheese</div>
+            <p>イタリア産プロシュートと2種のチーズ。粒マスタードがアクセント。</p>
+            <div class="price"><span>¥ 920</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1481070414801-51fd732d7184?w=700&q=85" alt="チキンアボカドサンド"></div>
+          <div class="menu-card-body">
+            <h4>チキンアボカド</h4>
+            <div class="en-name">Chicken & Avocado</div>
+            <p>低温調理のしっとりチキンと、まろやかなアボカド。ヘルシー志向の方に。</p>
+            <div class="price"><span>¥ 960</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1592415486689-125cbbfcbee2?w=700&q=85" alt="スモークサーモン"></div>
+          <div class="menu-card-body">
+            <h4>スモークサーモン</h4>
+            <div class="en-name">Smoked Salmon</div>
+            <p>クリームチーズとディル、ケッパー。シャンパンにも合う贅沢な一品。</p>
+            <div class="price"><span>¥ 1,080</span><small>TAX IN</small></div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=700&q=85" alt="ベジタブルサンド"></div>
+          <div class="menu-card-body">
+            <h4>ベジタブルサンド</h4>
+            <div class="en-name">Vegetable Sandwich</div>
+            <p>有機野菜をたっぷり10種類。自家製バジルソースで仕上げました。</p>
+            <div class="price"><span>¥ 820</span><small>TAX IN</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="staff" class="staff">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">STAFF</div>
+      <h2>店主とスタッフ。</h2>
+    </div>
+
+    <div class="staff-lead reveal">
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=85" alt="店主 高橋 健司">
+      </div>
+      <div>
+        <div class="role">OWNER / ROASTER</div>
+        <h3>高橋 健司</h3>
+        <div class="name-en">Kenji Takahashi</div>
+        <p>大学卒業後、都内のスペシャルティコーヒー専門店で7年間バリスタとして勤務。2014年にCafe Lumièreを開業。</p>
+        <p>「飲んだ瞬間にホッとできる一杯」を目指し、毎朝店内の小さな焙煎機で豆と向き合っています。日本スペシャルティコーヒー協会(SCAJ)認定 コーヒーマイスター。</p>
+      </div>
+    </div>
+
+    <div class="staff-list reveal">
+      <div class="staff-card">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&q=85" alt="バリスタ 李 美咲"></div>
+        <div class="role">BARISTA</div>
+        <h4>李 美咲</h4>
+        <div class="name-en">Misaki Lee</div>
+        <p>韓国・ソウル出身、日本在住8年。ジャパンラテアート選手権2023セミファイナリスト。</p>
+      </div>
+      <div class="staff-card">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1614283233556-f35b0c801ef1?w=400&q=85" alt="パティシエ 田中 葵"></div>
+        <div class="role">PÂTISSIER</div>
+        <h4>田中 葵</h4>
+        <div class="name-en">Aoi Tanaka</div>
+        <p>都内ホテルで5年勤務後、当店へ。地元・長野の素材を活かした素朴で優しい味のケーキが得意です。</p>
+      </div>
+      <div class="staff-card">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=400&q=85" alt="スタッフ 山本 翔太"></div>
+        <div class="role">STAFF</div>
+        <h4>山本 翔太</h4>
+        <div class="name-en">Shota Yamamoto</div>
+        <p>ホール担当。お客さま一人ひとりに合わせた、心地よい接客を心がけています。</p>
+      </div>
+      <div class="staff-card">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=400&q=85" alt="スタッフ 中村 陸"></div>
+        <div class="role">STAFF</div>
+        <h4>中村 陸</h4>
+        <div class="name-en">Riku Nakamura</div>
+        <p>サンドイッチ担当。地元のパンに合う具材を、日々試作中。週末はバリスタとしても活躍。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">GALLERY</div>
+      <h2>店内の景色。</h2>
+    </div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="g g1"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=900&q=85" alt=""></div>
+    <div class="g g2"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=85" alt=""></div>
+    <div class="g g3"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=85" alt=""></div>
+    <div class="g g4"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&q=85" alt=""></div>
+    <div class="g g5"><img src="https://images.unsplash.com/photo-1442975631115-c4f7b05b8a2c?w=600&q=85" alt=""></div>
+    <div class="g g6"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=900&q=85" alt=""></div>
+    <div class="g g7"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=85" alt=""></div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+  <div class="press-head">FEATURED IN</div>
+  <div class="press-logos">
+    <span class="italic">Brutus</span>
+    <span>散歩の達人</span>
+    <span class="italic">Hanako</span>
+    <span>東京カレンダー</span>
+    <span class="italic">&Premium</span>
+    <span>朝日新聞</span>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="news">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">NEWS & JOURNAL</div>
+      <h2>お知らせ・小さな日記。</h2>
+    </div>
+    <div class="news-grid">
+      <article class="news-card reveal">
+        <div class="news-card-img"><img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=700&q=85" alt=""></div>
+        <div class="news-meta">
+          <span class="cat">NEWS</span>
+          <span>2026.06.01</span>
+        </div>
+        <h4>夏季限定「レモンレアチーズ」販売開始のお知らせ</h4>
+        <p>瀬戸内レモンを使った、夏だけの爽やかなレアチーズケーキを6月から販売いたします。</p>
+        <span class="more">READ MORE →</span>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-card-img"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=700&q=85" alt=""></div>
+        <div class="news-meta">
+          <span class="cat">JOURNAL</span>
+          <span>2026.05.18</span>
+        </div>
+        <h4>エチオピア・イルガチェフェ、入荷しました</h4>
+        <p>今年も農園から、香り高い新豆が届きました。花のような余韻と紅茶のような酸味を、ぜひ一度。</p>
+        <span class="more">READ MORE →</span>
+      </article>
+      <article class="news-card reveal">
+        <div class="news-card-img"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=85" alt=""></div>
+        <div class="news-meta">
+          <span class="cat">EVENT</span>
+          <span>2026.04.22</span>
+        </div>
+        <h4>5月の土曜：店主によるドリップ教室を開催</h4>
+        <p>ご自宅で美味しく淹れるコツを、少人数でお伝えする会です。豆のお土産付き。要予約。</p>
+        <span class="more">READ MORE →</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section id="access" class="access">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">ACCESS</div>
+      <h2>店舗情報・アクセス。</h2>
+    </div>
+    <div class="access-grid">
+      <div class="access-info reveal">
+        <h3>STORE INFO</h3>
+        <dl>
+          <dt>STORE</dt><dd>Cafe Lumière<br>（カフェ・リュミエール）</dd>
+          <dt>ADDRESS</dt><dd>〒152-0035<br>東京都目黒区自由が丘1-2-3<br>Lumière Bldg. 1F</dd>
+          <dt>TEL</dt><dd>03-1234-5678</dd>
+          <dt>HOURS</dt><dd>平日　 8:00 - 19:00<br>土日祝　9:00 - 18:00</dd>
+          <dt>CLOSED</dt><dd>毎週水曜日</dd>
+          <dt>ACCESS</dt><dd>東急東横線「自由が丘駅」<br>正面口より徒歩4分</dd>
+        </dl>
+      </div>
+      <div class="access-map reveal">
+        <div class="access-pin">
+          <div class="en">— MAP —</div>
+          <div class="name">Cafe Lumière</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">FAQ</div>
+      <h2>よくあるご質問。</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="q-mark">Q.</span>テイクアウトはできますか？</button>
+        <div class="faq-a">はい、全ドリンクとケーキを承っております。サンドイッチもパッケージ対応可能です。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="q-mark">Q.</span>席の予約は可能ですか？</button>
+        <div class="faq-a">平日のみ、二名様より承っております。お電話または下記フォームよりご連絡ください。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="q-mark">Q.</span>Wi-Fi・電源はありますか？</button>
+        <div class="faq-a">Wi-Fiは全席ご利用いただけます。電源は窓際カウンター席のみご用意しております。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="q-mark">Q.</span>ペットの同伴は可能ですか？</button>
+        <div class="faq-a">テラス席に限り、小型犬まで同伴いただけます。お水もご用意しております。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span class="q-mark">Q.</span>貸切利用はできますか？</button>
+        <div class="faq-a">撮影・小規模な集まりに対応しております。詳細はお問い合わせフォームよりご連絡ください。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="en">CONTACT</div>
+      <h2>お問い合わせ。</h2>
+      <p class="lead">ご質問・ご予約・取材のご依頼など、お気軽にお寄せください。<br>通常2〜3営業日以内にご返信いたします。</p>
+    </div>
+    <form class="contact-form reveal" onsubmit="event.preventDefault(); alert('お問い合わせを受け付けました。ありがとうございます。'); this.reset();">
+      <div class="form-row">
+        <label>NAME<span class="req">必須</span></label>
+        <input type="text" name="name" required placeholder="山田 太郎">
+      </div>
+      <div class="form-row">
+        <label>EMAIL<span class="req">必須</span></label>
+        <input type="email" name="email" required placeholder="example@mail.com">
+      </div>
+      <div class="form-row">
+        <label>SUBJECT</label>
+        <select name="subject">
+          <option>店舗について</option>
+          <option>メニューについて</option>
+          <option>豆の販売について</option>
+          <option>貸切・撮影について</option>
+          <option>取材のご依頼</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>MESSAGE<span class="req">必須</span></label>
+        <textarea name="message" required placeholder="ご質問・ご要望をお書きください"></textarea>
+      </div>
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn">SEND MESSAGE</button>
+        <p class="form-note">※ 通常2〜3営業日以内にご返信いたします</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="container-narrow reveal">
+    <p class="closing-text">— その一杯が、<br>今日の余白になりますように。</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="logo">Cafe Lumière<small>SINCE 2014 · JIYUGAOKA</small></div>
+      <p class="footer-about">東京・自由が丘の路地裏に佇む、自家焙煎の小さなカフェ。一杯の珈琲と、ひとときの余白を。</p>
+      <div class="footer-sns">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="X">X</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="Note">N</a>
+      </div>
+    </div>
+    <div>
+      <h5>MENU</h5>
+      <ul>
+        <li><a href="#concept">CONCEPT</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#beans">COFFEE</a></li>
+        <li><a href="#menu">MENU</a></li>
+        <li><a href="#staff">STAFF</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>INFORMATION</h5>
+      <ul>
+        <li><a href="#access">ACCESS</a></li>
+        <li><a href="#news">NEWS</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+        <li><a href="#">ONLINE SHOP</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>OPEN HOURS</h5>
+      <ul style="color:#aaa097;">
+        <li>MON-FRI 8:00 - 19:00</li>
+        <li>SAT-SUN 9:00 - 18:00</li>
+        <li style="color:var(--accent-light);">CLOSED ON WEDNESDAY</li>
+        <li>TEL: 03-1234-5678</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 CAFE LUMIÈRE. ALL RIGHTS RESERVED.</div>
+    <div>
+      <a href="#">PRIVACY POLICY</a>
+      <a href="#">TERMS</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Header scroll state
+const hdr = document.getElementById('header');
+const onScroll = () => { hdr.classList.toggle('scrolled', window.scrollY > 60); };
+window.addEventListener('scroll', onScroll); onScroll();
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Close mobile nav on link click
+document.querySelectorAll('#navMenu a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navMenu').classList.remove('open');
+}));
+</script>
+
+</body>
+</html>
